@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Torqualore</title>
+  <style>
+    :root {
+      --bg: #0E1014;
+      --surface: #161A22;
+      --border: #262D3B;
+      --ink: #F5F7FA;
+      --muted: #8C95A6;
+      --accent: #F97316;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+      padding: 32px 16px 64px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    header {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      color: var(--accent);
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    p, li {
+      color: var(--ink);
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    p:last-child, ul:last-child, li:last-child {
+      margin-bottom: 0;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      background: #1E2430;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Torqualore</div>
+      <h1>Privacy Policy</h1>
+      <p class="meta">
+        Effective Date: December 2, 2026 &middot; Package: <code>com.torqualore.app</code> &middot; Developer: Biman Ghosh
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>1. Overview &amp; Offline-First Architecture</h2>
+      <p>
+        Torqualore is an offline-first car and two-wheeler maintenance logbook. We do not require account registration and do not operate developer-hosted servers that collect or store your personal garage logs.
+      </p>
+      <p>
+        All vehicle profiles, odometer readings, fuel, service, and modification entries, maintenance rituals, documents, vehicle cutouts, and receipt photos are stored locally on your device.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Camera, Photos &amp; On-Device Processing (Google ML Kit)</h2>
+      <ul>
+        <li>
+          Vehicle photos (for the Studio Showroom cutout) and receipt photos (for OCR bill scanning) are processed <strong>100% on-device</strong> using <strong>Google ML Kit</strong> (Subject Segmentation and Text Recognition) and Android Jetpack Palette. Your photos are never uploaded to our servers.
+        </li>
+        <li>
+          The Google ML Kit SDK may collect minimal technical <strong>diagnostics</strong> and <strong>device or installation identifiers</strong> (encrypted in transit) for model delivery, hardware compatibility, and performance or crash analytics.
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Optional Location Access (Local-Only Pump Memory)</h2>
+      <ul>
+        <li>
+          Foreground location permission (<code>ACCESS_COARSE_LOCATION</code> / <code>ACCESS_FINE_LOCATION</code>) is completely optional and requested only if you choose to remember a fuel station location.
+        </li>
+        <li>
+          Precise GPS coordinates of saved fuel stations are stored strictly inside your local device database for offline recognition and are <strong>never transmitted off-device or shared with third parties</strong>. Torqualore never requests or uses background location.
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4. Optional User-Controlled Backups (Local Archive &amp; Google Drive)</h2>
+      <ul>
+        <li>
+          You can export and restore local <code>.torqualore</code> backup archives directly to your device storage offline.
+        </li>
+        <li>
+          If you voluntarily sign in with Google to enable cloud backup, Torqualore uses Android Credential Manager and the restricted non-sensitive Google Drive <code>drive.appdata</code> scope to store and restore your backup files (logs, vehicle photos, and receipt images) strictly inside <strong>your own private Google Drive app data folder</strong> (encrypted in transit). The developer has zero access to your Google Drive files, and you can revoke access or delete the app's backup data anytime in your Google Drive settings.
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>5. Advertising (Google AdMob)</h2>
+      <p>
+        Torqualore is 100% free and supported by <strong>Google AdMob</strong> (native and rewarded video ads).
+      </p>
+      <p>
+        Google AdMob may collect and share <strong>Approximate location</strong> (inferred from IP address), <strong>App interactions</strong>, <strong>Crash logs</strong>, <strong>Diagnostics</strong>, and <strong>Device or other IDs</strong> (such as Android Advertising ID and App Set ID), all encrypted in transit, for advertising/marketing, analytics, and fraud prevention/security.
+      </p>
+      <p>
+        Learn more in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>. You can reset or opt out of personalized ads anytime via <strong>Android Device Settings &rarr; Google &rarr; Ads</strong>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6. Notifications</h2>
+      <p>
+        Maintenance rituals and document expiry alerts are scheduled locally on your device. Notification permissions are optional and controlled in Android system settings.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Data Retention &amp; Deletion</h2>
+      <p>
+        Since Torqualore has no developer-hosted user accounts or cloud servers, you retain full control of your data. You can delete individual entries inside the app, clear app storage or uninstall Torqualore to erase all local data, and delete optional cloud backups directly via Google Drive settings.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. Children's Privacy</h2>
+      <p>
+        Torqualore is intended for adult vehicle owners (18+) and is not directed at children under 13. We do not knowingly collect personal information from children.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>9. Changes &amp; Contact Us</h2>
+      <p>
+        Any updates to this policy will be reflected on this page with a revised effective date. If you have questions, contact developer <strong>Biman Ghosh</strong> at <a href="mailto:appsbybiman@gmail.com">appsbybiman@gmail.com</a>.
+      </p>
+    </section>
+
+    <footer>
+      <a href="./index.html">&larr; Back to Torqualore</a>
+      <span>&copy; 2026 Biman Ghosh</span>
+    </footer>
+  </div>
+</body>
+</html>
