@@ -3,123 +3,419 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — Torqualore</title>
+  <title>Privacy Policy | Torqualore</title>
+  <meta name="description" content="Privacy Policy for Torqualore (com.torqualore.app): local-only garage storage, on-device Google ML Kit OCR, optional station map and weather lookups, optional Google Drive backup, and Google AdMob disclosures." />
+  <meta name="theme-color" content="#0D0E0C" />
+  <link rel="canonical" href="https://torqualore.com/privacy-policy.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='none' stroke='%2364748B' stroke-width='3.2' stroke-linecap='round' d='M11.3,36.7 A18,18 0 1,1 35.8,10.5'/%3E%3Cpath fill='none' stroke='%23D99B43' stroke-width='3.4' stroke-linecap='round' d='M35.8,10.5 A18,18 0 0,1 40.5,29.5'/%3E%3Cpath fill='none' stroke='%23D99B43' stroke-width='1.8' stroke-linecap='round' d='M13.5,24 A10.5,10.5 0 0,1 34.5,24'/%3E%3Cpath fill='none' stroke='%2394A3B8' stroke-width='1.5' stroke-linecap='round' d='M24,6 L24,9.5 M10,14 L12.5,16.5 M38,14 L35.5,16.5 M7,24 L10.5,24 M41,24 L37.5,24'/%3E%3Cpath fill='%2394A3B8' d='M22.4,25.6 L33.8,14.2 L25.6,27.2 Z'/%3E%3Ccircle cx='24' cy='24' r='2.6' fill='%2394A3B8'/%3E%3Cpath fill='%2364748B' d='M11.5,37 L18.5,30.5 L31.5,30.5 L31.5,34.5 L20.2,34.5 L14.5,39.5 Z'/%3E%3Ccircle cx='35.5' cy='31' r='4.8' fill='%2364748B'/%3E%3Ccircle cx='35.5' cy='31' r='2' fill='%230D0E0C'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #0E1014;
-      --surface: #161A22;
-      --border: #262D3B;
-      --ink: #F5F7FA;
-      --muted: #8C95A6;
-      --accent: #F97316;
+      --bg: #0D0E0C;
+      --surface: #141915;
+      --surface-elevated: #1A211C;
+      --brass: #D99B43;
+      --brass-hover: #E5AF5E;
+      --brass-tint: rgba(217, 155, 67, 0.14);
+      --eco: #10B981;
+      --ink: #F6F3EB;
+      --ink-secondary: #A6ADA5;
+      --ink-muted: #7C847B;
+      --border: rgba(246, 243, 235, 0.08);
+      --border-strong: rgba(246, 243, 235, 0.16);
+      --radius: 16px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
     body {
-      background: var(--bg);
+      overflow-x: clip;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(217, 155, 67, 0.07), transparent 65%),
+        linear-gradient(to right, rgba(246, 243, 235, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(246, 243, 235, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       line-height: 1.65;
-      padding: 32px 16px 64px;
+      -webkit-font-smoothing: antialiased;
     }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 3px;
+    }
+
     .container {
-      max-width: 760px;
+      max-width: 1120px;
       margin: 0 auto;
+      padding: 0 20px;
     }
-    header {
-      margin-bottom: 28px;
-      padding-bottom: 20px;
+
+    .policy-container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(13, 14, 12, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 68px;
+    }
+
     .brand {
-      color: var(--accent);
-      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 0.10em;
+      color: var(--ink);
+    }
+
+    .brand-svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .nav-link.active {
+      color: var(--brass);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--brass);
+      color: #0D0E0C;
+      text-decoration: none;
+      font-size: 14px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      padding: 9px 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .nav-link:hover { color: var(--brass); }
+      .nav-cta:hover { background: var(--brass-hover); transform: translateY(-1px); }
+      .toc-link:hover { border-color: var(--brass); color: var(--brass); }
+    }
+
+    /* Policy Hero */
+    .policy-hero {
+      padding: 44px 0 26px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      color: var(--brass);
+      margin-bottom: 12px;
     }
-    h1 {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
+
+    .policy-hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      color: var(--ink);
     }
-    .meta {
-      color: var(--muted);
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 18px;
+      color: var(--ink-secondary);
       font-size: 14px;
     }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .meta-pill code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--brass);
+      font-size: 13px;
+    }
+
+    /* Table of Contents */
+    .toc-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .toc-link {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    /* Legal Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 22px;
+      border-radius: var(--radius);
+      padding: 22px 24px;
       margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 84px;
     }
-    h2 {
-      color: var(--accent);
-      font-size: 17px;
-      font-weight: 600;
-      margin-bottom: 10px;
+
+    .card h2 {
+      color: var(--brass);
+      font-size: 17.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin: 0 0 10px;
     }
-    p, li {
-      color: var(--ink);
+
+    .card p,
+    .card li {
+      color: var(--ink-secondary);
       font-size: 15px;
-      margin-bottom: 10px;
+      margin: 0 0 10px;
     }
-    p:last-child, ul:last-child, li:last-child {
+
+    .card strong {
+      color: var(--ink);
+    }
+
+    .card p:last-child,
+    .card ul:last-child,
+    .card li:last-child {
       margin-bottom: 0;
     }
-    ul {
+
+    .card ul {
+      margin: 0;
       padding-left: 20px;
     }
-    a {
-      color: var(--accent);
+
+    .card a {
+      color: var(--brass);
       text-decoration: none;
+      font-weight: 600;
     }
-    a:hover {
+
+    .card a:hover {
       text-decoration: underline;
     }
+
     code {
-      background: #1E2430;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
       padding: 2px 6px;
       border-radius: 6px;
       font-size: 13px;
       color: var(--ink);
     }
+
+    /* Footer */
     footer {
-      margin-top: 32px;
-      padding-top: 20px;
+      margin-top: 40px;
+      padding: 26px 0 42px;
       border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 14px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--brass);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 880px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand {
+        font-size: 15px;
+        letter-spacing: 0.08em;
+      }
+      .nav-cta {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+      .card {
+        padding: 18px 16px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">Torqualore</div>
+  <nav class="topbar" aria-label="Primary Navigation">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html">
+        <svg class="brand-svg" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+          <path fill="none" stroke="#64748B" stroke-width="3.2" stroke-linecap="round" d="M11.3,36.7 A18,18 0 1,1 35.8,10.5"/>
+          <path fill="none" stroke="#D99B43" stroke-width="3.4" stroke-linecap="round" d="M35.8,10.5 A18,18 0 0,1 40.5,29.5"/>
+          <path fill="none" stroke="#D99B43" stroke-width="1.8" stroke-linecap="round" d="M13.5,24 A10.5,10.5 0 0,1 34.5,24"/>
+          <path fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" d="M24,6 L24,9.5 M10,14 L12.5,16.5 M38,14 L35.5,16.5 M7,24 L10.5,24 M41,24 L37.5,24"/>
+          <path fill="#94A3B8" d="M22.4,25.6 L33.8,14.2 L25.6,27.2 Z"/>
+          <circle cx="24" cy="24" r="2.6" fill="#94A3B8"/>
+          <path fill="#64748B" d="M11.5,37 L18.5,30.5 L31.5,30.5 L31.5,34.5 L20.2,34.5 L14.5,39.5 Z"/>
+          <circle cx="35.5" cy="31" r="4.8" fill="#64748B"/>
+          <circle cx="35.5" cy="31" r="2" fill="#0D0E0C"/>
+        </svg>
+        <span>TORQUALORE</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a class="nav-link" href="./index.html">Home</a>
+          <a class="nav-link" href="./index.html#features">Features</a>
+          <a class="nav-link" href="./index.html#ev-eco">EV &amp; Eco</a>
+          <a class="nav-link active" href="./privacy-policy.html" aria-current="page">Privacy</a>
+        </div>
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.torqualore.app" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3.61 1.814L13.793 12 3.61 22.186a1.76 1.76 0 0 1-.41-1.136V2.95c0-.43.153-.83.41-1.136zm11.24 11.243l2.633 2.633-11.09 6.322 8.457-8.955zm3.695-1.057c.94.536.94 1.464 0 2l-1.918 1.093-2.942-2.943 2.942-2.942 1.918 1.092zm-12.152-9.012l11.09 6.322-2.633 2.633-8.457-8.955z"/>
+          </svg>
+          <span>Google Play</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="policy-container">
+    <header class="policy-hero">
+      <span class="eyebrow">Legal &amp; Data Safety</span>
       <h1>Privacy Policy</h1>
-      <p class="meta">
-        Effective Date: December 4, 2026 &middot; Package: <code>com.torqualore.app</code> &middot; Developer: Biman Ghosh
-      </p>
+      <div class="meta-row">
+        <span class="meta-pill">Effective Date: December 4, 2026</span>
+        <span class="meta-pill">Package: <code>com.torqualore.app</code></span>
+        <span class="meta-pill">Developer: Biman Ghosh</span>
+      </div>
     </header>
 
-    <section class="card">
-      <h2>1. Overview &amp; Offline-First Architecture</h2>
+    <nav class="toc-wrap" aria-label="Privacy policy sections">
+      <a class="toc-link" href="#overview">1. Overview</a>
+      <a class="toc-link" href="#mlkit">2. Camera &amp; ML Kit</a>
+      <a class="toc-link" href="#location">3. Location, Map &amp; Weather</a>
+      <a class="toc-link" href="#backups">4. Backups</a>
+      <a class="toc-link" href="#ads">5. Advertising</a>
+      <a class="toc-link" href="#notifications">6. Notifications</a>
+      <a class="toc-link" href="#retention">7. Retention &amp; Deletion</a>
+      <a class="toc-link" href="#children">8. Children</a>
+      <a class="toc-link" href="#contact">9. Contact</a>
+    </nav>
+
+    <section class="card" id="overview">
+      <h2>1. Overview &amp; Local Storage Architecture</h2>
       <p>
-        Torqualore is an offline-first car and two-wheeler maintenance logbook. We do not require account registration and do not operate developer-hosted servers that collect or store your personal garage logs.
+        Torqualore is a local-storage car and two-wheeler maintenance logbook. We do not require account registration and do not operate developer-hosted servers that collect or store your personal garage logs.
       </p>
       <p>
-        All vehicle profiles, odometer readings, fuel, service, and modification entries, maintenance rituals, documents, vehicle cutouts, and receipt photos are stored locally on your device.
+        All vehicle profiles, odometer readings, fuel, charging, service, and modification entries, maintenance rituals, documents, vehicle cutouts, and receipt photos are stored locally on your device.
       </p>
     </section>
 
-    <section class="card">
+    <section class="card" id="mlkit">
       <h2>2. Camera, Photos &amp; On-Device Processing (Google ML Kit)</h2>
       <ul>
         <li>
@@ -131,7 +427,7 @@
       </ul>
     </section>
 
-    <section class="card">
+    <section class="card" id="location">
       <h2>3. Optional Location Access &amp; Optional Network Services</h2>
       <ul>
         <li>
@@ -146,7 +442,7 @@
       </ul>
     </section>
 
-    <section class="card">
+    <section class="card" id="backups">
       <h2>4. Optional User-Controlled Backups (Local Archive &amp; Google Drive)</h2>
       <ul>
         <li>
@@ -158,7 +454,7 @@
       </ul>
     </section>
 
-    <section class="card">
+    <section class="card" id="ads">
       <h2>5. Advertising (Google AdMob)</h2>
       <p>
         Torqualore is 100% free and supported by <strong>Google AdMob</strong> (native and rewarded video ads).
@@ -167,42 +463,56 @@
         Google AdMob may collect and share <strong>Approximate location</strong> (inferred from IP address), <strong>App interactions</strong>, <strong>Crash logs</strong>, <strong>Diagnostics</strong>, and <strong>Device or other IDs</strong> (such as Android Advertising ID and App Set ID), all encrypted in transit, for advertising/marketing, analytics, and fraud prevention/security.
       </p>
       <p>
-        Learn more in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>. You can reset or opt out of personalized ads anytime via <strong>Android Device Settings &rarr; Google &rarr; Ads</strong>.
+        Learn more in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>. You can reset or opt out of personalized ads anytime via <strong>Android Device Settings &rarr; Google &rarr; Ads</strong>.
       </p>
     </section>
 
-    <section class="card">
+    <section class="card" id="notifications">
       <h2>6. Notifications</h2>
       <p>
         Maintenance rituals and document expiry alerts are scheduled locally on your device. Notification permissions are optional and controlled in Android system settings.
       </p>
     </section>
 
-    <section class="card">
+    <section class="card" id="retention">
       <h2>7. Data Retention &amp; Deletion</h2>
       <p>
         Since Torqualore has no developer-hosted user accounts or cloud servers, you retain full control of your data. You can delete individual entries inside the app, clear app storage or uninstall Torqualore to erase all local data, and delete optional cloud backups directly via Google Drive settings.
       </p>
     </section>
 
-    <section class="card">
+    <section class="card" id="children">
       <h2>8. Children's Privacy</h2>
       <p>
         Torqualore is intended for adult vehicle owners (18+) and is not directed at children under 13. We do not knowingly collect personal information from children.
       </p>
     </section>
 
-    <section class="card">
+    <section class="card" id="contact">
       <h2>9. Changes &amp; Contact Us</h2>
       <p>
         Any updates to this policy will be reflected on this page with a revised effective date. If you have questions, contact developer <strong>Biman Ghosh</strong> at <a href="mailto:appsbybiman@gmail.com">appsbybiman@gmail.com</a>.
       </p>
     </section>
+  </main>
 
-    <footer>
-      <a href="./index.html">&larr; Back to Torqualore</a>
+  <footer class="container">
+    <div class="footer-brand">
+      <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true">
+        <path fill="none" stroke="#64748B" stroke-width="3.2" stroke-linecap="round" d="M11.3,36.7 A18,18 0 1,1 35.8,10.5"/>
+        <path fill="none" stroke="#D99B43" stroke-width="3.4" stroke-linecap="round" d="M35.8,10.5 A18,18 0 0,1 40.5,29.5"/>
+        <path fill="#94A3B8" d="M22.4,25.6 L33.8,14.2 L25.6,27.2 Z"/>
+        <path fill="#64748B" d="M11.5,37 L18.5,30.5 L31.5,30.5 L31.5,34.5 L20.2,34.5 L14.5,39.5 Z"/>
+        <circle cx="35.5" cy="31" r="4.8" fill="#64748B"/>
+      </svg>
       <span>&copy; 2026 Biman Ghosh</span>
-    </footer>
-  </div>
+    </div>
+    <div class="footer-links">
+      <a href="./index.html">Home</a>
+      <a href="./privacy-policy.html">Privacy Policy</a>
+      <a href="mailto:appsbybiman@gmail.com">Support</a>
+      <a href="https://play.google.com/store/apps/details?id=com.torqualore.app" target="_blank" rel="noopener noreferrer">Google Play</a>
+    </div>
+  </footer>
 </body>
 </html>
