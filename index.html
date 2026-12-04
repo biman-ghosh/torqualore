@@ -3,166 +3,1092 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Torqualore — Vehicle Care &amp; Service Logbook</title>
+  <title>Torqualore | Car, Bike &amp; EV Maintenance Logbook</title>
+  <meta name="description" content="Track fuel, EV charging, service rituals, component wear, and PDF vehicle passports for cars, motorcycles, scooters, and EVs. Local storage, zero accounts, zero subscriptions." />
+  <meta name="theme-color" content="#0D0E0C" />
+  <link rel="canonical" href="https://torqualore.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://torqualore.com/" />
+  <meta property="og:title" content="Torqualore | Car, Bike &amp; EV Maintenance Logbook" />
+  <meta property="og:description" content="Complete fuel, EV charging, service ritual, and maintenance logbook for cars, motorcycles, scooters, and EVs. Free on Android with zero accounts." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='none' stroke='%2364748B' stroke-width='3.2' stroke-linecap='round' d='M11.3,36.7 A18,18 0 1,1 35.8,10.5'/%3E%3Cpath fill='none' stroke='%23D99B43' stroke-width='3.4' stroke-linecap='round' d='M35.8,10.5 A18,18 0 0,1 40.5,29.5'/%3E%3Cpath fill='none' stroke='%23D99B43' stroke-width='1.8' stroke-linecap='round' d='M13.5,24 A10.5,10.5 0 0,1 34.5,24'/%3E%3Cpath fill='none' stroke='%2394A3B8' stroke-width='1.5' stroke-linecap='round' d='M24,6 L24,9.5 M10,14 L12.5,16.5 M38,14 L35.5,16.5 M7,24 L10.5,24 M41,24 L37.5,24'/%3E%3Cpath fill='%2394A3B8' d='M22.4,25.6 L33.8,14.2 L25.6,27.2 Z'/%3E%3Ccircle cx='24' cy='24' r='2.6' fill='%2394A3B8'/%3E%3Cpath fill='%2364748B' d='M11.5,37 L18.5,30.5 L31.5,30.5 L31.5,34.5 L20.2,34.5 L14.5,39.5 Z'/%3E%3Ccircle cx='35.5' cy='31' r='4.8' fill='%2364748B'/%3E%3Ccircle cx='35.5' cy='31' r='2' fill='%230D0E0C'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #0E1014;
-      --surface: #161A22;
-      --border: #262D3B;
-      --ink: #F5F7FA;
-      --muted: #8C95A6;
-      --accent: #F97316;
+      --bg: #0D0E0C;
+      --surface: #141915;
+      --surface-elevated: #1A211C;
+      --brass: #D99B43;
+      --brass-hover: #E5AF5E;
+      --brass-tint: rgba(217, 155, 67, 0.14);
+      --eco: #10B981;
+      --eco-hover: #34D399;
+      --eco-tint: rgba(16, 185, 129, 0.14);
+      --ink: #F6F3EB;
+      --ink-secondary: #A6ADA5;
+      --ink-muted: #7C847B;
+      --border: rgba(246, 243, 235, 0.08);
+      --border-strong: rgba(246, 243, 235, 0.16);
+      --radius: 16px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 20px 44px -18px rgba(0, 0, 0, 0.68);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
     body {
-      background: var(--bg);
+      overflow-x: clip;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(217, 155, 67, 0.08), transparent 65%),
+        linear-gradient(to right, rgba(246, 243, 235, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(246, 243, 235, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       line-height: 1.6;
-      padding: 48px 16px 64px;
+      -webkit-font-smoothing: antialiased;
     }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 3px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
     .container {
-      max-width: 860px;
+      max-width: 1120px;
       margin: 0 auto;
+      padding: 0 20px;
     }
-    .hero {
-      text-align: center;
-      padding: 40px 20px 44px;
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(13, 14, 12, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      margin-bottom: 36px;
     }
-    .wordmark {
-      color: var(--accent);
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 0.10em;
+      color: var(--ink);
+    }
+
+    .brand-svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--ink-secondary);
       font-size: 14px;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--brass);
+      color: #0D0E0C;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .nav-link:hover { color: var(--brass); }
+      .nav-cta:hover { background: var(--brass-hover); transform: translateY(-1px); }
+      .btn-play:hover { background: var(--brass-hover); transform: translateY(-1px); }
+      .btn-outline:hover { border-color: var(--brass); color: var(--brass); }
+      .feature-card:hover { border-color: var(--border-strong); background: var(--surface-elevated); }
+    }
+
+    /* Eyebrow */
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
+      color: var(--brass);
       margin-bottom: 14px;
     }
-    h1 {
-      font-size: clamp(30px, 5vw, 44px);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 16px;
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 44px;
     }
-    .tagline {
-      color: var(--muted);
-      font-size: 17px;
-      max-width: 580px;
-      margin: 0 auto 24px;
-    }
-    .pill {
-      display: inline-block;
-      background: rgba(249, 115, 22, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(249, 115, 22, 0.4);
-      border-radius: 999px;
-      padding: 8px 18px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .grid {
+
+    .hero-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-bottom: 40px;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 40px;
+      align-items: center;
     }
-    .card {
+
+    .hero-grid > *,
+    .eco-strip > * {
+      min-width: 0;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(32px, 4.3vw, 48px);
+      line-height: 1.11;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .hero-sub {
+      margin: 0 0 26px;
+      font-size: 17px;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+      max-width: 580px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-play {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      background: var(--brass);
+      color: #0D0E0C;
+      text-decoration: none;
+      padding: 13px 22px;
+      border-radius: 14px;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-play-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      text-align: left;
+    }
+
+    .btn-play-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.82;
+    }
+
+    .btn-play-title {
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      text-decoration: none;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 24px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      margin-top: 28px;
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .trust-item svg {
+      color: var(--brass);
+      flex-shrink: 0;
+    }
+
+    /* Interactive Studio Showroom Cockpit Preview */
+    .cockpit-preview {
+      --active-accent: var(--brass);
+      --active-tint: var(--brass-tint);
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      transition: border-color 0.25s ease;
     }
-    .card h2 {
-      font-size: 17px;
+
+    .cockpit-preview.is-ev {
+      --active-accent: var(--eco);
+      --active-tint: var(--eco-tint);
+    }
+
+    .cockpit-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background: var(--active-tint);
+      color: var(--active-accent);
+      border-color: var(--active-accent);
+    }
+
+    .showroom-stage {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      padding: 18px 16px 14px;
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 42%, var(--active-tint), transparent 72%),
+        linear-gradient(180deg, #182128 0%, #101512 68%, var(--surface) 100%);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: 118px;
+    }
+
+    .stage-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .vehicle-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .vehicle-sub {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .status-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--eco);
+      border: 1px solid rgba(16, 185, 129, 0.40);
+      background: rgba(16, 185, 129, 0.10);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .cockpit-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-tile {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 11px;
       font-weight: 600;
-      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 800;
       color: var(--ink);
     }
-    .card p {
-      font-size: 14px;
-      color: var(--muted);
+
+    .stat-accent {
+      color: var(--active-accent);
     }
-    .subnote {
+
+    .cockpit-cta {
+      width: 100%;
+      border-radius: 999px;
+      padding: 11px 16px;
+      background: var(--active-accent);
+      color: #0D0E0C;
+      font-size: 13.5px;
+      font-weight: 800;
       text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.2s ease;
     }
+
+    /* Sections */
+    .section {
+      padding: 44px 0;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin: 0 auto 30px;
+      text-align: center;
+    }
+
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 15.5px;
+    }
+
+    /* Feature Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--brass-tint);
+      color: var(--brass);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .feature-card.eco-card .feature-icon {
+      background: var(--eco-tint);
+      color: var(--eco);
+    }
+
+    .feature-card h3 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    .spec-line {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brass);
+      letter-spacing: 0.01em;
+    }
+
+    .feature-card.eco-card .spec-line {
+      color: var(--eco);
+    }
+
+    /* EV & Eco Strip */
+    .eco-strip {
+      background: var(--surface);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 20px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .eco-strip h2 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 2.8vw, 30px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .eco-strip p {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 15px;
+    }
+
+    .eco-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .eco-metric-box {
+      background: rgba(16, 185, 129, 0.07);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .eco-metric-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--eco);
+      margin-bottom: 2px;
+    }
+
+    .eco-metric-label {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Private & Yours Assurance Banner */
+    .privacy-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .privacy-copy {
+      flex: 1 1 460px;
+    }
+
+    .privacy-copy h2 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .privacy-copy p {
+      margin: 0 0 16px;
+      color: var(--ink-secondary);
+      font-size: 15px;
+      max-width: 620px;
+    }
+
+    .privacy-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 13px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .privacy-points span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .privacy-points svg {
+      color: var(--brass);
+      flex-shrink: 0;
+    }
+
+    /* Footer */
     footer {
-      padding-top: 22px;
+      margin-top: 40px;
+      padding: 26px 0 42px;
       border-top: 1px solid var(--border);
       display: flex;
+      align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-links {
+      display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .links {
-      display: flex;
       gap: 20px;
     }
-    a {
-      color: var(--accent);
+
+    .footer-links a {
+      color: var(--brass);
       text-decoration: none;
+      font-weight: 600;
     }
-    a:hover {
+
+    .footer-links a:hover {
       text-decoration: underline;
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid,
+      .eco-strip {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 34px 0 28px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand {
+        font-size: 15px;
+        letter-spacing: 0.08em;
+      }
+      .nav-cta {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+      .mode-btn {
+        font-size: 12px;
+        padding: 8px 8px;
+      }
+      .privacy-banner,
+      .eco-strip {
+        padding: 22px 18px;
+      }
+      .eco-metrics {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <section class="hero">
-      <div class="wordmark">Torqualore</div>
-      <h1>Every mile, ritual, and wrench turn in one calm cockpit.</h1>
-      <p class="tagline">
-        Torque meets folklore &mdash; the collected wisdom, battle scars, and care rituals of your machines.
-      </p>
-      <span class="pill">Coming Soon on Google Play</span>
-    </section>
-
-    <section class="grid">
-      <article class="card">
-        <h2>Studio Showroom Cutout</h2>
-        <p>
-          On-device subject segmentation extracts your real car or motorcycle onto a color-matched obsidian spotlight stage.
-        </p>
-      </article>
-      <article class="card">
-        <h2>5-Second Fuel &amp; Service Logs</h2>
-        <p>
-          Auto price &times; quantity math, recent pump memory, DIY vs. workshop badges, and on-device receipt OCR.
-        </p>
-      </article>
-      <article class="card">
-        <h2>Dual-Trigger Ritual Reminders</h2>
-        <p>
-          Track oil, chain care, tires, insurance, and PUC by both distance and date with 1-tap rollover.
-        </p>
-      </article>
-      <article class="card">
-        <h2>Buyer-Ready PDF Passport</h2>
-        <p>
-          Export a clean resale dossier with your Studio Showroom cover, verified service chronicle, and real fuel economy.
-        </p>
-      </article>
-    </section>
-
-    <p class="subnote">
-      100% Free &middot; Zero Login Wall &middot; Built for Cars, Motorcycles, Scooters &amp; EVs
-    </p>
-
-    <footer>
-      <div class="links">
-        <a href="./privacy-policy.html">Privacy Policy</a>
-        <a href="mailto:appsbybiman@gmail.com">Contact Support</a>
+<body id="top">
+  <nav class="topbar" aria-label="Primary Navigation">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-svg" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+          <path fill="none" stroke="#64748B" stroke-width="3.2" stroke-linecap="round" d="M11.3,36.7 A18,18 0 1,1 35.8,10.5"/>
+          <path fill="none" stroke="#D99B43" stroke-width="3.4" stroke-linecap="round" d="M35.8,10.5 A18,18 0 0,1 40.5,29.5"/>
+          <path fill="none" stroke="#D99B43" stroke-width="1.8" stroke-linecap="round" d="M13.5,24 A10.5,10.5 0 0,1 34.5,24"/>
+          <path fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" d="M24,6 L24,9.5 M10,14 L12.5,16.5 M38,14 L35.5,16.5 M7,24 L10.5,24 M41,24 L37.5,24"/>
+          <path fill="#94A3B8" d="M22.4,25.6 L33.8,14.2 L25.6,27.2 Z"/>
+          <circle cx="24" cy="24" r="2.6" fill="#94A3B8"/>
+          <path fill="#64748B" d="M11.5,37 L18.5,30.5 L31.5,30.5 L31.5,34.5 L20.2,34.5 L14.5,39.5 Z"/>
+          <circle cx="35.5" cy="31" r="4.8" fill="#64748B"/>
+          <circle cx="35.5" cy="31" r="2" fill="#0D0E0C"/>
+        </svg>
+        <span>TORQUALORE</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a class="nav-link" href="#features">Features</a>
+          <a class="nav-link" href="#ev-eco">EV &amp; Eco</a>
+          <a class="nav-link" href="#privacy">Privacy</a>
+        </div>
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.torqualore.app" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3.61 1.814L13.793 12 3.61 22.186a1.76 1.76 0 0 1-.41-1.136V2.95c0-.43.153-.83.41-1.136zm11.24 11.243l2.633 2.633-11.09 6.322 8.457-8.955zm3.695-1.057c.94.536.94 1.464 0 2l-1.918 1.093-2.942-2.943 2.942-2.942 1.918 1.092zm-12.152-9.012l11.09 6.322-2.633 2.633-8.457-8.955z"/>
+          </svg>
+          <span>Google Play</span>
+        </a>
       </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Android Maintenance Logbook</span>
+          <h1>Every fill-up, charge, and service in one garage.</h1>
+          <p class="hero-sub">
+            Torqualore is a complete maintenance, fuel, and EV logbook for Cars, Motorcycles, Scooters, and EVs. Your records live on your phone with zero accounts, zero cloud lock-in, and zero subscriptions.
+          </p>
+          <div class="cta-group">
+            <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.torqualore.app" target="_blank" rel="noopener noreferrer">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.61 1.814L13.793 12 3.61 22.186a1.76 1.76 0 0 1-.41-1.136V2.95c0-.43.153-.83.41-1.136zm11.24 11.243l2.633 2.633-11.09 6.322 8.457-8.955zm3.695-1.057c.94.536.94 1.464 0 2l-1.918 1.093-2.942-2.943 2.942-2.942 1.918 1.092zm-12.152-9.012l11.09 6.322-2.633 2.633-8.457-8.955z"/>
+              </svg>
+              <span class="btn-play-text">
+                <span class="btn-play-kicker">Get it on</span>
+                <span class="btn-play-title">Google Play</span>
+              </span>
+            </a>
+            <a class="btn-outline" href="./privacy-policy.html">Privacy Policy</a>
+          </div>
+          <div class="trust-strip">
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+              Zero accounts required
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              Stored locally on your device
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Free without subscriptions
+            </span>
+          </div>
+        </div>
+
+        <aside class="cockpit-preview" id="cockpitPreview" aria-label="Interactive Studio Showroom Preview">
+          <div class="cockpit-switcher" role="group" aria-label="Powertrain preview toggle">
+            <button type="button" class="mode-btn" id="btnPetrolMode" aria-pressed="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M15 10h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L19 5"/>
+              </svg>
+              Petrol / Brass
+            </button>
+            <button type="button" class="mode-btn" id="btnEvMode" aria-pressed="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              EV / Eco Green
+            </button>
+          </div>
+
+          <div class="showroom-stage">
+            <svg class="stage-svg" id="stageWireframe" viewBox="0 0 320 120" fill="none" aria-hidden="true">
+              <!-- Perspective showroom floor grid -->
+              <line x1="40" y1="88" x2="280" y2="88" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <line x1="25" y1="100" x2="295" y2="100" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="10" y1="112" x2="310" y2="112" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+              <!-- Car silhouette -->
+              <path d="M46,84 L52,61 L96,54 L138,31 L222,31 L266,55 L276,84 Z" stroke="#D99B43" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M108,54 L144,36 L216,36 L246,54" stroke="rgba(255,255,255,0.28)" stroke-width="1.4" stroke-linejoin="round"/>
+              <circle cx="90" cy="85" r="14" stroke="#D99B43" stroke-width="2.2"/>
+              <circle cx="90" cy="85" r="6" stroke="rgba(255,255,255,0.32)" stroke-width="1.4"/>
+              <circle cx="234" cy="85" r="14" stroke="#D99B43" stroke-width="2.2"/>
+              <circle cx="234" cy="85" r="6" stroke="rgba(255,255,255,0.32)" stroke-width="1.4"/>
+              <rect id="evBatteryOutline" x="124" y="77" width="76" height="7" rx="3" stroke="#10B981" stroke-width="1.6" opacity="0"/>
+            </svg>
+            <div class="stage-meta">
+              <div>
+                <div class="vehicle-title" id="previewTitle">Mercedes-Benz C-Class</div>
+                <div class="vehicle-sub" id="previewSub">Petrol · 66 L Tank</div>
+              </div>
+              <span class="status-tag">Healthy</span>
+            </div>
+          </div>
+
+          <div class="cockpit-stats">
+            <div class="stat-tile">
+              <div class="stat-label" id="stat1Label">Odometer</div>
+              <div class="stat-value tabular" id="stat1Value">12,480 km</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label" id="stat2Label">Avg Economy</div>
+              <div class="stat-value stat-accent tabular" id="stat2Value">16.4 km/L</div>
+            </div>
+          </div>
+
+          <div class="cockpit-cta" id="previewCta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M15 10h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L19 5"/>
+            </svg>
+            <span id="previewCtaText">Log Fuel</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built for every machine in your garage</h2>
+          <p>Nine dedicated tools covering daily fuel logs, native EV charging, workshop service history, and resale documentation.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>
+              </svg>
+            </div>
+            <h3>Petrol, Diesel, CNG, Hybrid &amp; EV</h3>
+            <p>Track Cars, Motorcycles, and Scooters with Standard or Turbo engine tags, kg CNG support, and regional Petrol or Gasoline units.</p>
+            <span class="spec-line tabular">km/L · MPG · L/100km · km/kg · km/kWh</span>
+          </article>
+
+          <article class="feature-card eco-card">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <h3>Native EV Charging &amp; Discharging</h3>
+            <p>Monitor State of Charge (SoC %), total battery capacity, 80% daily cap guidance, real-world range, charging cost, and trip discharge efficiency.</p>
+            <span class="spec-line tabular">SoC % · km/kWh · Wh/km</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/>
+              </svg>
+            </div>
+            <h3>Interactive Tank &amp; Battery Gauges</h3>
+            <p>Drag contoured fuel tanks or segmented battery packs to log fill-ups and charges in seconds, with instant price and quantity sync.</p>
+            <span class="spec-line">E · 1/4 · 1/2 · 3/4 · F scale</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <h3>Interactive Station Map Picker</h3>
+            <p>Pick nearby petrol pumps, CNG stations, and EV chargers on an in-app map and remember your regular stops locally on your phone.</p>
+            <span class="spec-line">OpenFreeMap · Overpass POI search</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
+              </svg>
+            </div>
+            <h3>Camera Bill Scanning</h3>
+            <p>Snap fuel pump receipts or workshop invoices with on-device text scanning to pre-fill totals, quantities, and dates, with auto-rotated zoomable receipts.</p>
+            <span class="spec-line">On-device OCR · Saved locally</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707"/><circle cx="12" cy="12" r="4"/>
+              </svg>
+            </div>
+            <h3>Studio Showroom &amp; Dynamic Skies</h3>
+            <p>Place your vehicle photo on a borderless showroom stage with time-of-day and local weather backdrops, backed by a 15-year global vehicle catalog.</p>
+            <span class="spec-line tabular">65+ brands · 600+ models</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </div>
+            <h3>Component Wear Map &amp; Rituals</h3>
+            <p>Track Oil, Chain, Tires, Brakes, and Battery wear visually, paired with distance-and-time service reminders and Insurance, RC, and PUC expiry alerts.</p>
+            <span class="spec-line">Distance + time alerts</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </div>
+            <h3>PDF Vehicle Passport &amp; Spec Card</h3>
+            <p>Export a buyer-ready PDF maintenance history when selling your vehicle, and share a Spec Card highlighting your stats and 24 Milestones.</p>
+            <span class="spec-line">24 vector milestones</span>
+          </article>
+
+          <article class="feature-card eco-card">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+              </svg>
+            </div>
+            <h3>Eco Impact &amp; Carbon Tracking</h3>
+            <p>Automatically estimate tailpipe CO&#8322; avoided for EV, Hybrid, and CNG machines right alongside your running costs and trip efficiency.</p>
+            <span class="spec-line">EV · Hybrid · CNG baselines</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ev-eco">
+      <div class="container">
+        <div class="eco-strip">
+          <div>
+            <span class="eyebrow" style="color: var(--eco);">EV &amp; Eco Cockpit</span>
+            <h2>Purpose-built telemetry when you drive electric</h2>
+            <p>
+              Switch from a petrol motorcycle or sedan to an EV and Torqualore adapts immediately. Battery capacity, daily 80% charge targets, discharge efficiency, and tailpipe CO&#8322; avoided replace fuel-only fields without clutter.
+            </p>
+          </div>
+          <div class="eco-metrics">
+            <div class="eco-metric-box">
+              <div class="eco-metric-num tabular">80% Daily</div>
+              <div class="eco-metric-label">Charge target &amp; kWh top-up math</div>
+            </div>
+            <div class="eco-metric-box">
+              <div class="eco-metric-num tabular">km/kWh</div>
+              <div class="eco-metric-label">Charge &amp; trip discharge economy</div>
+            </div>
+            <div class="eco-metric-box">
+              <div class="eco-metric-num tabular">CO&#8322; Saved</div>
+              <div class="eco-metric-label">Automatic EV, Hybrid &amp; CNG stats</div>
+            </div>
+            <div class="eco-metric-box">
+              <div class="eco-metric-num tabular">3 Themes</div>
+              <div class="eco-metric-label">Heritage Brass, Redline &amp; Daylight</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="privacy">
+      <div class="container">
+        <div class="privacy-banner">
+          <div class="privacy-copy">
+            <span class="eyebrow">Private &amp; Yours</span>
+            <h2>Your garage data stays in your hands</h2>
+            <p>
+              No account creation, no developer servers, and no subscription paywalls. Torqualore works offline at fuel pumps and basement garages, with local backup archives and optional private Google Drive backup controlled entirely by you. Supported by non-intrusive ads so every feature stays free.
+            </p>
+            <div class="privacy-points">
+              <span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                Local .torqualore backup files
+              </span>
+              <span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                Optional Google Drive app folder
+              </span>
+              <span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                Optional map &amp; weather lookups
+              </span>
+            </div>
+          </div>
+          <div>
+            <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.torqualore.app" target="_blank" rel="noopener noreferrer">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.61 1.814L13.793 12 3.61 22.186a1.76 1.76 0 0 1-.41-1.136V2.95c0-.43.153-.83.41-1.136zm11.24 11.243l2.633 2.633-11.09 6.322 8.457-8.955zm3.695-1.057c.94.536.94 1.464 0 2l-1.918 1.093-2.942-2.943 2.942-2.942 1.918 1.092zm-12.152-9.012l11.09 6.322-2.633 2.633-8.457-8.955z"/>
+              </svg>
+              <span class="btn-play-text">
+                <span class="btn-play-kicker">Download on</span>
+                <span class="btn-play-title">Google Play</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer-brand">
+      <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true">
+        <path fill="none" stroke="#64748B" stroke-width="3.2" stroke-linecap="round" d="M11.3,36.7 A18,18 0 1,1 35.8,10.5"/>
+        <path fill="none" stroke="#D99B43" stroke-width="3.4" stroke-linecap="round" d="M35.8,10.5 A18,18 0 0,1 40.5,29.5"/>
+        <path fill="#94A3B8" d="M22.4,25.6 L33.8,14.2 L25.6,27.2 Z"/>
+        <path fill="#64748B" d="M11.5,37 L18.5,30.5 L31.5,30.5 L31.5,34.5 L20.2,34.5 L14.5,39.5 Z"/>
+        <circle cx="35.5" cy="31" r="4.8" fill="#64748B"/>
+      </svg>
       <span>&copy; 2026 Biman Ghosh</span>
-    </footer>
-  </div>
+    </div>
+    <div class="footer-links">
+      <a href="./privacy-policy.html">Privacy Policy</a>
+      <a href="mailto:appsbybiman@gmail.com">Support</a>
+      <a href="https://play.google.com/store/apps/details?id=com.torqualore.app" target="_blank" rel="noopener noreferrer">Google Play</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var preview = document.getElementById("cockpitPreview");
+      var btnPetrol = document.getElementById("btnPetrolMode");
+      var btnEv = document.getElementById("btnEvMode");
+      var title = document.getElementById("previewTitle");
+      var sub = document.getElementById("previewSub");
+      var stat1Label = document.getElementById("stat1Label");
+      var stat1Value = document.getElementById("stat1Value");
+      var stat2Label = document.getElementById("stat2Label");
+      var stat2Value = document.getElementById("stat2Value");
+      var ctaText = document.getElementById("previewCtaText");
+      var batteryOutline = document.getElementById("evBatteryOutline");
+      var wireframePaths = document.querySelectorAll("#stageWireframe path[stroke], #stageWireframe circle[stroke]");
+
+      function setMode(isEv) {
+        preview.classList.toggle("is-ev", isEv);
+        btnPetrol.setAttribute("aria-pressed", String(!isEv));
+        btnEv.setAttribute("aria-pressed", String(isEv));
+        var accent = isEv ? "#10B981" : "#D99B43";
+        wireframePaths.forEach(function (el) {
+          var s = el.getAttribute("stroke");
+          if (s === "#D99B43" || s === "#10B981") {
+            el.setAttribute("stroke", accent);
+          }
+        });
+        batteryOutline.setAttribute("opacity", isEv ? "0.9" : "0");
+        if (isEv) {
+          title.textContent = "MG Comet EV";
+          sub.textContent = "17 kWh EV · SoC 78% (180 km)";
+          stat1Label.textContent = "Est. CO\u2082 Saved";
+          stat1Value.textContent = "42 kg";
+          stat2Label.textContent = "Efficiency";
+          stat2Value.textContent = "13.3 km/kWh";
+          ctaText.textContent = "Log Charge";
+        } else {
+          title.textContent = "Mercedes-Benz C-Class";
+          sub.textContent = "Petrol · 66 L Tank";
+          stat1Label.textContent = "Odometer";
+          stat1Value.textContent = "12,480 km";
+          stat2Label.textContent = "Avg Economy";
+          stat2Value.textContent = "16.4 km/L";
+          ctaText.textContent = "Log Fuel";
+        }
+      }
+
+      btnPetrol.addEventListener("click", function () { setMode(false); });
+      btnEv.addEventListener("click", function () { setMode(true); });
+    })();
+  </script>
 </body>
 </html>
