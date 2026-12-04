@@ -105,7 +105,7 @@
       <div class="brand">Torqualore</div>
       <h1>Privacy Policy</h1>
       <p class="meta">
-        Effective Date: December 2, 2026 &middot; Package: <code>com.torqualore.app</code> &middot; Developer: Biman Ghosh
+        Effective Date: December 4, 2026 &middot; Package: <code>com.torqualore.app</code> &middot; Developer: Biman Ghosh
       </p>
     </header>
 
@@ -132,13 +132,16 @@
     </section>
 
     <section class="card">
-      <h2>3. Optional Location Access (Local-Only Pump Memory)</h2>
+      <h2>3. Optional Location Access &amp; Optional Network Services</h2>
       <ul>
         <li>
-          Foreground location permission (<code>ACCESS_COARSE_LOCATION</code> / <code>ACCESS_FINE_LOCATION</code>) is completely optional and requested only if you choose to remember a fuel station location.
+          Foreground location permission (<code>ACCESS_COARSE_LOCATION</code> / <code>ACCESS_FINE_LOCATION</code>) is completely optional and requested only if you choose to remember a fuel/charging station location or center the map. Torqualore never requests or uses background location.
         </li>
         <li>
-          Precise GPS coordinates of saved fuel stations are stored strictly inside your local device database for offline recognition and are <strong>never transmitted off-device or shared with third parties</strong>. Torqualore never requests or uses background location.
+          <strong>Interactive Station Map (OpenFreeMap / OpenStreetMap):</strong> When you open the optional Station Map Picker inside Log Fuel or Log Charge, map tiles are loaded from OpenFreeMap and nearby public fuel/charging stations are queried from OpenStreetMap's Overpass API using your current map area. Saved station pins remain stored locally on your device.
+        </li>
+        <li>
+          <strong>Optional Live Weather Backdrop (MET Norway):</strong> If Dynamic Sky &amp; Weather is enabled and you have previously granted location permission, Torqualore sends rounded coordinates (2 decimal places, ~1 km precision) to MET Norway's Locationforecast API solely to match the background sky to local weather. No personal identifiers are sent, and this can be turned off anytime in Tune.
         </li>
       </ul>
     </section>
